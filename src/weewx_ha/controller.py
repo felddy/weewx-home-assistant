@@ -93,13 +93,16 @@ class Controller(StdService):
         # Register the callbacks for loop packets
         self.bind(NEW_LOOP_PACKET, self.on_weewx_loop)
 
-        # Connect only once everything used by the MQTT callbacks exists
-        self.mqtt_client.loop_start()
-        self.mqtt_client.connect(
+        # Connect only once everything used by the MQTT callbacks exists.
+        # connect_async() must precede loop_start(): the network thread
+        # raises ValueError("Invalid host.") and dies if it wakes before a
+        # host is set.
+        self.mqtt_client.connect_async(
             self.config.mqtt.hostname,
             self.config.mqtt.port,
             self.config.mqtt.keep_alive,
         )
+        self.mqtt_client.loop_start()
 
     def init_mqtt_client(self, mqtt_config: MQTTConfig):
         """Initialize the MQTT client."""
