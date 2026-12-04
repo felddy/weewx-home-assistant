@@ -1,13 +1,17 @@
 #!/usr/bin/env pytest -vs
 """Tests for the Controller's MQTT startup ordering.
 
-paho may invoke callbacks on its network thread the instant connect()
-is called. The fake client below simulates the fastest legal broker by
-delivering CONNACK and a retained ``homeassistant/status: online``
-birth message synchronously inside connect(), turning the startup race
-into a deterministic check: if the controller connects before the
-attributes its callbacks use exist, construction raises
-AttributeError ('Controller' object has no attribute 'executor').
+paho's network thread may connect and invoke callbacks the instant
+loop_start() is called, and it dies with ValueError("Invalid host.") if
+it wakes before connect_async() has recorded a host. The fake client
+below makes both races deterministic: connect_async() records the host,
+and loop_start() acts as a zero-latency network thread — it raises the
+same ValueError when no host is set, and otherwise delivers CONNACK and
+a retained ``homeassistant/status: online`` birth message synchronously.
+If the controller starts the loop before the attributes its callbacks
+use exist, construction raises AttributeError ('Controller' object has
+no attribute 'executor'); if it starts the loop before connect_async(),
+construction raises the ValueError.
 """
 
 # Standard Python Libraries
@@ -38,13 +42,16 @@ CONFIG_DICT = {
 class InstantBrokerClient:
     """mqtt.Client stand-in for a zero-latency broker.
 
-    connect() runs the CONNACK callback and then delivers the retained
+    loop_start() plays the network thread at the worst timing paho
+    permits: it fails like paho when no host has been recorded, and
+    otherwise runs the CONNACK callback and then delivers the retained
     Home Assistant birth message that the on_connect subscription just
-    matched — synchronously, the worst callback timing paho permits.
+    matched — synchronously.
     """
 
     def __init__(self, *args, **kwargs):
         """Accept the mqtt.Client constructor signature."""
+        self.host = None
         self.logger = None
         self.on_connect = None
         self.on_connect_fail = None
@@ -55,8 +62,17 @@ class InstantBrokerClient:
         self.published: list[tuple[str, object]] = []
         self.subscribed: list[str] = []
 
+    def connect_async(self, host, port=1883, keepalive=60):
+        """Record the host for the network thread to use."""
+        self.host = host
+
     def loop_start(self):
-        """Pretend to start the network thread."""
+        """Connect instantly, as paho's network thread legally may."""
+        if not self.host:
+            raise ValueError("Invalid host.")
+        self.on_connect(self, None, {}, 0, None)
+        message = SimpleNamespace(topic="homeassistant/status", payload=b"online")
+        self.on_message(self, None, message)
 
     def will_set(self, topic, payload=None, qos=0, retain=False):
         """Accept the last will."""
@@ -76,10 +92,8 @@ class InstantBrokerClient:
         self.subscribed.append(topic)
 
     def connect(self, host, port=1883, keepalive=60):
-        """Deliver CONNACK and the retained birth message synchronously."""
-        self.on_connect(self, None, {}, 0, None)
-        message = SimpleNamespace(topic="homeassistant/status", payload=b"online")
-        self.on_message(self, None, message)
+        """Fail: the controller must set the host via connect_async()."""
+        raise AssertionError("use connect_async() before loop_start()")
 
 
 def test_mqtt_callbacks_cannot_outrun_initialization(monkeypatch):
