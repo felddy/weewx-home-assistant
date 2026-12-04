@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.3.3](https://github.com/felddy/weewx-home-assistant/compare/v1.3.2...v1.3.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **controller:** set the broker host before starting the network thread ([12dff21](https://github.com/felddy/weewx-home-assistant/commit/12dff219ffb1174dbca2f9255f34a2331c73bd82)), closes [#74](https://github.com/felddy/weewx-home-assistant/issues/74)
+* **controller:** set the broker host before starting the network thread ([#91](https://github.com/felddy/weewx-home-assistant/issues/91)) ([1ae77ec](https://github.com/felddy/weewx-home-assistant/commit/1ae77ec092fed2f2bbddb3e3885e7eb008705839))
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump coverage from 7.17.4 to 7.17.5 ([5341fe3](https://github.com/felddy/weewx-home-assistant/commit/5341fe32200ab398c0bc5228c8e9453abae14170))
+* **deps-dev:** bump coverage from 7.17.4 to 7.17.5 ([#90](https://github.com/felddy/weewx-home-assistant/issues/90)) ([1cdb487](https://github.com/felddy/weewx-home-assistant/commit/1cdb48769ac2e6d2f61648b05356f23cfb9df830))
+* **deps-dev:** bump semver from 3.1.2 to 3.1.3 ([664ee95](https://github.com/felddy/weewx-home-assistant/commit/664ee95623ceaef8263c8aeb9029540aa767e8d6))
+* **deps-dev:** bump semver from 3.1.2 to 3.1.3 ([#89](https://github.com/felddy/weewx-home-assistant/issues/89)) ([a979c9e](https://github.com/felddy/weewx-home-assistant/commit/a979c9e918d6eb6e77f5cca31c64caea679c3f37))
+* **lint:** sync pre-commit config with the central base ([#86](https://github.com/felddy/weewx-home-assistant/issues/86)) ([e28ad10](https://github.com/felddy/weewx-home-assistant/commit/e28ad1006a0eba1cee415d8a8544f6e910753b85))
+* **lint:** sync pre-commit config with the central base ([#88](https://github.com/felddy/weewx-home-assistant/issues/88)) ([88c3d2b](https://github.com/felddy/weewx-home-assistant/commit/88c3d2bab889266c2a6da5ccb6c4e57bffd8427c))
+
 ## [1.3.2](https://github.com/felddy/weewx-home-assistant/compare/v1.3.1...v1.3.2) (2026-11-21)
 
 
