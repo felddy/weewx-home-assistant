@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.4](https://github.com/felddy/weewx-home-assistant/compare/v1.3.3...v1.3.4) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** bump filelock past GHSA-8gxc-gmm5-cjc4 and GHSA-cx2x-xp53-fq3w ([e865e26](https://github.com/felddy/weewx-home-assistant/commit/e865e269ec116a7e8a0b4a51806999250cff556d))
+
+
+### Miscellaneous Chores
+
+* **lint:** adopt the run-time rendered pre-commit config ([9857472](https://github.com/felddy/weewx-home-assistant/commit/98574726d36daba6f42b31434c4a18c7048b16b9))
+* **lint:** adopt the run-time rendered pre-commit config ([#92](https://github.com/felddy/weewx-home-assistant/issues/92)) ([675b0fd](https://github.com/felddy/weewx-home-assistant/commit/675b0fdbc3adc3f34eb9b48a0d07d13ba1de1078))
+
 ## [1.3.3](https://github.com/felddy/weewx-home-assistant/compare/v1.3.2...v1.3.3) (2026-12-04)
 
 
