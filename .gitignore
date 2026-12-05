@@ -2,6 +2,10 @@
 # Files already tracked by Git are not affected.
 # See: https://git-scm.com/docs/gitignore
 
+## Lint ##
+# Rendered from the central base by `make lint-config`; never committed.
+.pre-commit-config.yaml
+
 ## Python ##
 __pycache__
 .coverage
