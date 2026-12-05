@@ -18,7 +18,7 @@ lint-config:
 	@helper="$${XDG_CACHE_HOME:-$$HOME/.cache}/felddy-lint/render-lint-config"; \
 	mkdir -p "$${helper%/*}"; \
 	{ curl -fsSL -o "$$helper.tmp" \
-	    https://raw.githubusercontent.com/felddy/reusable-workflows/v6/tools/render-lint-config \
+	    https://raw.githubusercontent.com/felddy/reusable-workflows/v7/tools/render-lint-config \
 	    && mv "$$helper.tmp" "$$helper"; } || rm -f "$$helper.tmp"; \
 	bash "$$helper" --install
 
