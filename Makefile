@@ -7,11 +7,20 @@ VERSION := $(shell sed -n 's/^version = "\(.*\)"$$/\1/p' pyproject.toml)
 REPO := felddy/weewx-home-assistant
 RULESET_DIR := .github/rulesets
 
-.PHONY: apply-ruleset build docs docs-check export-ruleset guard-gh guard-jq guard-version help test version
+.PHONY: apply-ruleset build docs docs-check export-ruleset guard-gh guard-jq guard-version help lint-config test version
 
 ## help: print this list of targets.
 help:
 	@grep -E '^## ' Makefile | sed 's/^## //'
+
+## lint-config: render .pre-commit-config.yaml from the central base and install hooks.
+lint-config:
+	@helper="$${XDG_CACHE_HOME:-$$HOME/.cache}/felddy-lint/render-lint-config"; \
+	mkdir -p "$${helper%/*}"; \
+	{ curl -fsSL -o "$$helper.tmp" \
+	    https://raw.githubusercontent.com/felddy/reusable-workflows/v6/tools/render-lint-config \
+	    && mv "$$helper.tmp" "$$helper"; } || rm -f "$$helper.tmp"; \
+	bash "$$helper" --install
 
 ## guard-version: fail loudly if the version source is missing or empty.
 guard-version:
