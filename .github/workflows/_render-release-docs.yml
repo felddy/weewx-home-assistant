@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   render:
-    uses: felddy/reusable-workflows/.github/workflows/render-docs.yml@v6
+    uses: felddy/reusable-workflows/.github/workflows/render-docs.yml@v7
     with:
       render-command: sh render-docs-update
     permissions:
