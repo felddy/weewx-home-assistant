@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.3.4](https://github.com/felddy/weewx-home-assistant/compare/v1.3.3...v1.3.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** bump filelock past GHSA-8gxc-gmm5-cjc4 and GHSA-cx2x-xp53-fq3w ([e865e26](https://github.com/felddy/weewx-home-assistant/commit/e865e269ec116a7e8a0b4a51806999250cff556d))
+
+
+### Miscellaneous Chores
+
+* **ci:** bump reusable workflow refs to v7 ([#94](https://github.com/felddy/weewx-home-assistant/issues/94)) ([f60fede](https://github.com/felddy/weewx-home-assistant/commit/f60fede27dae578c19550837fdade53b8848545b))
+* **deps-dev:** bump coverage from 7.17.5 to 7.18.0 ([090f6e3](https://github.com/felddy/weewx-home-assistant/commit/090f6e3f260fac8a8a4087a0f4c41b61ee4c7824))
+* **deps-dev:** bump coverage from 7.17.5 to 7.18.0 ([#96](https://github.com/felddy/weewx-home-assistant/issues/96)) ([f8d51b4](https://github.com/felddy/weewx-home-assistant/commit/f8d51b4085c43e31a22717f93b71d1fc656cbbd7))
+* **deps-dev:** bump semver from 3.1.3 to 3.2.0 ([f50b65f](https://github.com/felddy/weewx-home-assistant/commit/f50b65f8e944afac0332270f82f1f9942cd476bd))
+* **deps-dev:** bump semver from 3.1.3 to 3.2.0 ([#95](https://github.com/felddy/weewx-home-assistant/issues/95)) ([8af5403](https://github.com/felddy/weewx-home-assistant/commit/8af540375823cc84435569e519d833827ad6ecd1))
+* **lint:** adopt the run-time rendered pre-commit config ([9857472](https://github.com/felddy/weewx-home-assistant/commit/98574726d36daba6f42b31434c4a18c7048b16b9))
+* **lint:** adopt the run-time rendered pre-commit config ([#92](https://github.com/felddy/weewx-home-assistant/issues/92)) ([675b0fd](https://github.com/felddy/weewx-home-assistant/commit/675b0fdbc3adc3f34eb9b48a0d07d13ba1de1078))
+
 ## [1.3.3](https://github.com/felddy/weewx-home-assistant/compare/v1.3.2...v1.3.3) (2026-12-04)
 
 
