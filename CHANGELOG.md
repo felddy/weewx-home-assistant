@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.5](https://github.com/felddy/weewx-home-assistant/compare/v1.3.4...v1.3.5) (2026-12-16)
+
+
+### Miscellaneous Chores
+
+* **ci:** bump reusable workflow refs to v8 ([c21a435](https://github.com/felddy/weewx-home-assistant/commit/c21a435afe57a0d19f2d6d1de1e3623b1196dd32))
+* **ci:** bump reusable workflow refs to v8 ([#99](https://github.com/felddy/weewx-home-assistant/issues/99)) ([2d22cba](https://github.com/felddy/weewx-home-assistant/commit/2d22cbae22e39c96c34606de9e9462e0167c8479))
+
 ## [1.3.4](https://github.com/felddy/weewx-home-assistant/compare/v1.3.3...v1.3.4) (2026-12-16)
 
 
